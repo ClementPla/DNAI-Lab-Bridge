@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dnai-lab-bridge"
+version = "0.2.0"
+description = "Run DNAi from Didascalie, on this computer or a cloud GPU"
+requires-python = ">=3.10"
+dependencies = [
+    "didascalie @ git+https://github.com/ClementPla/pydidascalie.git",
+    "dnafiber @ git+https://github.com/ClementPla/DNAi.git@0eb4b5b4c14942c33ce0f497764335df5ccf5330",
+    "numpy",
+    "opencv-python-headless",
+    "requests",
+]
+
+[project.optional-dependencies]
+deploy = ["modal>=1.6,<1.7"]
+dev = ["pytest"]
+
+[project.scripts]
+dnai-bridge = "dnai_lab_bridge.bridge:main"
+
+[tool.setuptools]
+packages = ["dnai_lab_bridge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
